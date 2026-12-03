@@ -384,7 +384,20 @@ body {
   z-index: 20;
   pointer-events: none;
   
+  animation: breatheGlow 3s ease-in-out infinite alternate;
 }
+
+@keyframes breatheGlow {
+  0% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
+  }
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
+  }
+}
+
 
 
 .overlay2 {
@@ -4699,7 +4712,7 @@ OneSignalDeferred.push(async function (OneSignal) {
     
      <div class="background-container">
         <canvas id="circuit-canvas" class="background-img" alt="Background Image" style="border-radius: 25px; display: block;"></canvas>
-        <img src="pruebaoverlay3.webp" class="background-img overlay" alt="Overlay Image" />
+        <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay" alt="Overlay Image" />
         <img src="topprueba3.1.webp" class="background-img overlay2" alt="Overlay Image2" />
         <!-- ========================================================
    NUEVO MÓDULO: PESTAÑA DE COMANDOS RÚNICOS (UX OPTIMIZADA)

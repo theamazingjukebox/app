@@ -384,7 +384,29 @@ body {
   left: 0;
   z-index: 20;
   pointer-events: none;
+    user-select: none;
+    
   
+}
+
+.overlay2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 21;
+  pointer-events: none;
+    user-select: none;
+}
+
+
+.overlay3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 22;
+  pointer-events: none;
+  
+   /* Agregamos la animación */
   animation: breatheGlow 3s ease-in-out infinite alternate;
 }
 
@@ -400,16 +422,31 @@ body {
 }
 
 
+/* Capa de glow pulsante */
+.overlay-glow {
+  /* --- CONTROLES DEL GLOW (Modifica esto a tu gusto) --- */
+  --glow-velocidad: 1s;     /* Tiempo de cada pulso */
+  --glow-desenfoque: 1px;    /* Qué tanto se expande el brillo */
+  --glow-brillo: 1;         /* Intensidad de luz (1 es normal) */
+  --glow-opacidad-min: 0;   /* Brillo mínimo al respirar */
+  --glow-opacidad-max: 0.4;   /* Brillo máximo al respirar */
+  /* --------------------------------------------------- */
 
-.overlay2 {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 21;
-  pointer-events: none;
+  z-index: 22; /* Un nivel arriba de tu imagen original (20) */
+  mix-blend-mode: screen; /* Proyecta la luz por delante sin tapar la base */
+  animation: pulsoGlow var(--glow-velocidad) ease-in-out infinite alternate;
 }
 
-
+@keyframes pulsoGlow {
+  0% {
+    opacity: var(--glow-opacidad-min);
+    filter: blur(calc(var(--glow-desenfoque) * 0.5))  brightness(1);
+  }
+  100% {
+    opacity: var(--glow-opacidad-max);
+    filter: blur(var(--glow-desenfoque))  brightness(var(--glow-brillo));
+  }
+}
 
 
 .background-video {
@@ -4715,6 +4752,8 @@ OneSignalDeferred.push(async function (OneSignal) {
         <canvas id="circuit-canvas" class="background-img" alt="Background Image" style="border-radius: 25px; display: block;"></canvas>
         <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay" alt="Overlay Image" />
         <img src="topprueba3.1nuevo.webp" class="background-img overlay2" alt="Overlay Image2" />
+          <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay3" alt="Overlay Image3" />
+        <img src=".svg" class="background-img overlay3 overlay-glow" alt="" aria-hidden="true" />
         <!-- ========================================================
    NUEVO MÓDULO: PESTAÑA DE COMANDOS RÚNICOS (UX OPTIMIZADA)
    ======================================================== -->

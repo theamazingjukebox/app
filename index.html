@@ -406,45 +406,20 @@ body {
   z-index: 22;
   pointer-events: none;
   
-   /* Agregamos la animación */
-  animation: breatheGlow 3s ease-in-out infinite alternate;
+  /* Sombra fija (se calcula 1 sola vez) */
+  filter: drop-shadow(0 0 13px rgba(32, 161, 123, 0.6));
+  
+  /* Solo animamos opacity (100% fluido en móvil) */
+  animation: breatheGlowFast 3s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
-@keyframes breatheGlow {
+@keyframes breatheGlowFast {
   0% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
+    opacity: 0.35;
   }
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(32, 161, 123, 0.6));
-  }
-}
-
-
-/* Capa de glow pulsante */
-.overlay-glow {
-  /* --- CONTROLES DEL GLOW (Modifica esto a tu gusto) --- */
-  --glow-velocidad: 1s;     /* Tiempo de cada pulso */
-  --glow-desenfoque: 1px;    /* Qué tanto se expande el brillo */
-  --glow-brillo: 1;         /* Intensidad de luz (1 es normal) */
-  --glow-opacidad-min: 0;   /* Brillo mínimo al respirar */
-  --glow-opacidad-max: 0.4;   /* Brillo máximo al respirar */
-  /* --------------------------------------------------- */
-
-  z-index: 22; /* Un nivel arriba de tu imagen original (20) */
-  mix-blend-mode: screen; /* Proyecta la luz por delante sin tapar la base */
-  animation: pulsoGlow var(--glow-velocidad) ease-in-out infinite alternate;
-}
-
-@keyframes pulsoGlow {
-  0% {
-    opacity: var(--glow-opacidad-min);
-    filter: blur(calc(var(--glow-desenfoque) * 0.5))  brightness(1);
-  }
-  100% {
-    opacity: var(--glow-opacidad-max);
-    filter: blur(var(--glow-desenfoque))  brightness(var(--glow-brillo));
   }
 }
 
@@ -5517,6 +5492,14 @@ document.addEventListener("DOMContentLoaded", function() {
     const CYAN_COLOR = '#a4efe9'; // El cian místico oficial de tu plataforma
 
     let mouse = { x: -1000, y: -1000 };
+    let isHexLoopRunning = false; // 💤 Control mínimo para dormir el motor sin acción
+
+    function wakeHexGrid() {
+      if (!isHexLoopRunning) {
+        isHexLoopRunning = true;
+        requestAnimationFrame(renderHexGrid);
+      }
+    }
 
     // Sincronizar el lienzo con el tamaño total de la pantalla del usuario
     function resize() {
@@ -5530,6 +5513,7 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener('mousemove', function(e) {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      wakeHexGrid();
     });
 
     // Si el mouse sale de la ventana del navegador, apagamos la red
@@ -5538,8 +5522,7 @@ document.addEventListener("DOMContentLoaded", function() {
       mouse.y = -1000;
     });
 
-
-     // ==============================================================================
+    // ==============================================================================
     // 📱 MOTOR TÁCTIL INTELIGENTE CON CONVIVENCIA DE UX (SCROLL, ZOOM Y REFRESCO LIBRES)
     // ==============================================================================
     
@@ -5548,6 +5531,7 @@ document.addEventListener("DOMContentLoaded", function() {
         // Extraemos las coordenadas del primer dedo de forma precisa
         mouse.x = e.touches[0].clientX;
         mouse.y = e.touches[0].clientY;
+        wakeHexGrid();
       }
     }
 
@@ -5613,12 +5597,12 @@ document.addEventListener("DOMContentLoaded", function() {
       ctx.closePath();
     }
 
-       // 🔄 BUCLE DE RENDERIZADO INFINITO (CON GEOMETRÍA DE PANAL PERFECTA)
+    // 🔄 BUCLE DE RENDERIZADO INFINITO (CON GEOMETRÍA DE PANAL PERFECTA)
     function renderHexGrid() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (mouse.x === -1000) {
-        requestAnimationFrame(renderHexGrid);
+        isHexLoopRunning = false; // 💤 Se detiene aquí al limpiar, sin pedir otro frame hasta que haya acción
         return;
       }
 
@@ -5673,10 +5657,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
       requestAnimationFrame(renderHexGrid);
     }
-
-
-    // Inicializar el bucle de renderizado
-    renderHexGrid();
   });
 })();
 

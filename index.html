@@ -444,6 +444,70 @@ body {
 
 
 
+.overlay4 {
+  position: absolute;
+  top: 15px;
+  left: 38.4%;
+  width: 370px;
+height: auto;
+  z-index: 24;
+  pointer-events: none;
+  
+  
+}
+
+
+/* Contenedor ancla blindado contra cambios de pantalla y F12 */
+.jukebox-logo-anchor {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* La altura manda y el ancho se calcula solo según la proporción exacta */
+  height: 100%;
+  width: auto;
+  aspect-ratio: 768 / 1376;
+  
+  /* Evita que se desborde si la ventana es más angosta que alta */
+  max-width: 100%;
+  
+  z-index: 21;
+  pointer-events: none;
+}
+
+/* Sincroniza la regla móvil que tenías en .background-img */
+@media (max-width: 768px) {
+  .jukebox-logo-anchor {
+    height: 100%;
+  }
+}
+
+/* overlay2 llena exactamente el contenedor ancla sin márgenes invisibles */
+.jukebox-logo-anchor .overlay2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Posicionamiento porcentual exacto de tu GIF (overlay4) */
+.overlay4-gif {
+  position: absolute;
+  z-index: 24;
+  pointer-events: none;
+
+  /* 👇 CALIBRA ESTOS 3 VALORES CON TUS MEDIDAS DE INKSCAPE 👇 */
+  top: 0.8%;     /* = (Y / 1376) * 100 */
+  left: 30.8%;   /* = (X / 768) * 100  */
+  width: 38.5%;  /* = (W / 768) * 100  */
+  height: auto;
+  
+}
+    
+
+
 .background-video {
   position: absolute;
   top: 0;
@@ -4746,9 +4810,13 @@ OneSignalDeferred.push(async function (OneSignal) {
      <div class="background-container">
         <canvas id="circuit-canvas" class="background-img" alt="Background Image" style="border-radius: 25px; display: block;"></canvas>
         <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay" alt="Overlay Image" />
+        <div class="jukebox-logo-anchor">
         <img src="topprueba3.1.webp" class="background-img overlay2" alt="Overlay Image2" />
+        <img src="output-onlinegiftools-(4.2)-enhanced.gif" class="overlay4-gif" alt="Overlay Image4" />
+       </div>
           <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay3" alt="Overlay Image3" />
         <img src=".svg" class="background-img overlay3 overlay-glow" alt="" aria-hidden="true" />
+         
         <!-- ========================================================
    NUEVO MÓDULO: PESTAÑA DE COMANDOS RÚNICOS (UX OPTIMIZADA)
    ======================================================== -->

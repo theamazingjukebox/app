@@ -2549,34 +2549,33 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   display: flex;
   align-items: center;
   position: absolute;
-  top: 39.5%; /* Sincronizado simétricamente con tu barra derecha */
-  left: 69.9%; /* Se ancla al extremo derecho de la pantalla */
-  height: 240px;
-  z-index: 19; /* Flota de forma segura por encima del canvas y overlays */
+  
+   /* 👇 UNA SOLA POSICIÓN PARA TODAS LAS PANTALLAS 👇 */
+  top: 40.5%;   /* Ajusta este % verticalmente al gusto */
+  left: 69.5%;  /* Ajusta este % horizontalmente al borde de la rocola */
+  
+  height: 11%; /* 240px / 1376px ≈ 17.44% */
+  width: auto;
+  z-index: 19;
+  
+  /* CRUCIAL: Reactiva los clics dentro de un padre con pointer-events: none */
+  pointer-events: auto;
 }
+
 
 @media (min-width:768px) and (hover:hover) and (pointer:fine){
-
-.juke-commands-container {
-        top: 38.5%; /* Sincronizado simétricamente con tu barra derecha */
-  left: 61.3%; /* Se ancla al extremo derecho de la pantalla */
-        
-    }
-}
-
-@media (display-mode: standalone) and (min-width: 768px) and (hover: hover) and (pointer: fine) {
-
-   .juke-commands-container {
-        top: 39%; /* Sincronizado simétricamente con tu barra derecha */
-  left: 62.9%; /* Se ancla al extremo derecho de la pantalla */
+ .juke-commands-container {
+ height: 14.5%; /* 240px / 1376px ≈ 17.44% */
+  width: auto;
+   top: 38.5%;     
     }
 }
 
 
 /* PESTAÑA DISPARADORA (IM_MÍMETICA AL TECLADO CAFÉ) */
 #juke-commands-tab {
-  width: 35px;
-  height: 70px;
+  width: 40px;
+  height: 90px;
   /* Degradado que imita el biselado y la textura de la piedra del chasis inferior */
   background: linear-gradient(135deg, #4d443f, #312a26) padding-box, 
               linear-gradient(135deg, #6c5e57, #1e1917) border-box;
@@ -2590,6 +2589,14 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
   justify-content: right;
   transition: background-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width:768px) and (hover:hover) and (pointer:fine){
+ #juke-commands-tab {
+ width: 35px;
+  height: 70px;
+        
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2765,15 +2772,6 @@ animation: parpadeo 2s infinite; /* Nombre de la animación, duración y repetic
 
 
 
-/* RESPONSIVE PARA DISPOSITIVOS MÓVILES GRANDES */
-@media (max-width: 768px) {
-  .juke-commands-container {
-    top: 38%; /* Desplazamiento ergonómico para pantallas táctiles */
-  }
-  .cmd-pixel-btn {
-    height: 46px; /* Botones ligeramente más grandes para facilitar el toque digital */
-  }
-}
 
 
 /* ========================================================
@@ -4824,12 +4822,7 @@ OneSignalDeferred.push(async function (OneSignal) {
         <canvas id="circuit-canvas" class="background-img" alt="Background Image" style="border-radius: 25px; display: block;"></canvas>
         <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay" alt="Overlay Image" />
         <div class="jukebox-logo-anchor">
-        <img src="topprueba3.1.webp" class="background-img overlay2" alt="Overlay Image2" />
-        <img src="output-onlinegiftools-(4.4)-enhanced.gif" class="overlay4-gif" alt="Overlay Image4" />
-       </div>
-          <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay3" alt="Overlay Image3" />
-         
-        <!-- ========================================================
+                <!-- ========================================================
    NUEVO MÓDULO: PESTAÑA DE COMANDOS RÚNICOS (UX OPTIMIZADA)
    ======================================================== -->
 <div id="juke-commands-wrapper" class="juke-commands-container">
@@ -4870,6 +4863,11 @@ OneSignalDeferred.push(async function (OneSignal) {
     <div class="juke-board-footer">OS_SUB_SYSTEM_004</div>
   </div>
 </div>
+        <img src="topprueba3.1.webp" class="background-img overlay2" alt="Overlay Image2" />
+        <img src="output-onlinegiftools-(4.4)-enhanced.gif" class="overlay4-gif" alt="Overlay Image4" />
+       </div>
+          <img src="pruebaoverlay3PIXEL2.webp" class="background-img overlay3" alt="Overlay Image3" />
+         
 
         
         

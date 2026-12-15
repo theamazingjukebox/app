@@ -3929,13 +3929,35 @@ function initYouTubePlayer(videoId, autoPlayState = 0) {
                 }
             },
             
-            onError: () => {
-                console.log("YT error → siguiente video");
-                playNextVideo();
-            }
+           onError: (event) => {
+  const code = event.data;
+  const failedIndex = currentVideoIndex;
+  console.warn("YT error código:", code);
+
+  // Errores permanentes (video no existe o no permite insertarse): saltar rápido
+  if (code === 100 || code === 101 || code === 150 || code === 2) {
+    setTimeout(() => {
+      if (currentVideoIndex === failedIndex) {
+        playNextVideo();
+      }
+    }, 600);
+    return;
+  }
+
+  // Error temporal (ej. código 5 de HTML5 con el video ya sonando):
+  // comprobar 1.5s después si realmente se detuvo antes de cambiar de canción
+  setTimeout(() => {
+    if (currentVideoIndex !== failedIndex || !ytPlayer || !isPlayerReady) return;
+    const state = ytPlayer.getPlayerState();
+    if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING) {
+      playNextVideo();
+    }
+  }, 1500);
+}
         }
     });
 }
+
 
 
 

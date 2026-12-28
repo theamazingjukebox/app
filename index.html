@@ -401,8 +401,8 @@ body {
   z-index: 22;
   pointer-events: none;
   
-  filter: drop-shadow(0 0 24px rgba(32, 161, 123, 0.6));
-  animation: breatheGlowFast 0s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 0px rgba(32, 161, 123, 0.6));
+  animation: breatheGlowFast 6s ease-in-out infinite alternate;
   will-change: opacity;
 }
 
@@ -421,7 +421,7 @@ body {
    ======================================================== */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .overlay3 {
-    animation: breatheGlow 0s ease-in-out infinite alternate;
+    animation: breatheGlow 3s ease-in-out infinite alternate;
     will-change: opacity, filter;
   }
 }
@@ -429,11 +429,11 @@ body {
 @keyframes breatheGlow {
   0% {
     opacity: 0.85;
-    filter: drop-shadow(0 0 4px rgba(42, 175, 142, 0.2));
+    filter: drop-shadow(0 0 0px rgba(42, 175, 142, 0.2));
   }
   100% {
     opacity: 1;
-    filter: drop-shadow(0 0 13px rgba(32, 161, 123, 0.6));
+    filter: drop-shadow(0 0 0px rgba(32, 161, 123, 0.6));
   }
 }
 
